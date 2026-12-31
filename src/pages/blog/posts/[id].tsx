@@ -36,6 +36,7 @@ import { useEffect } from 'react';
 import Ads from '../../../components/Ads';
 import Description from '../../../components/Description';
 import PageTitle from '../../../components/PageTitle';
+import PostContent from '../../../components/PostContent';
 import Share from '../../../components/Share';
 import { absoluteUrl, SITE_NAME } from '../../../lib/metadata';
 import { loadAllPostIds, loadPostById } from '../../../lib/posts';
@@ -91,10 +92,7 @@ const Post: NextPage<InferGetStaticPropsType<typeof getStaticProps>> = ({ post }
             <PageTitle name={post.title} />
             <Description date={post.date} categories={post.categories} />
             <hr className="mt-4" />
-            <article
-              className="py-4 max-w-none prose prose-indigo xl:prose-lg"
-              dangerouslySetInnerHTML={{ __html: post.content }}
-            />
+            <PostContent key={post.id} content={post.content} />
             <hr className="mb-4" />
             <Share url={postUrl} title={post.title} />
             <Ads />
